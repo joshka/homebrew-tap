@@ -11,21 +11,21 @@ class Betamax < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/joshka/betamax/releases/download/betamax-v0.4.2/betamax-0.4.2-aarch64-apple-darwin.tgz"
-      sha256 "0299b8fbde0bc1a4e0e050338adad4d772df48e0aee25a8cc0ceb13d25adecd4"
+      url "https://github.com/joshka/betamax/releases/download/betamax-v0.4.3/betamax-0.4.3-aarch64-apple-darwin.tgz"
+      sha256 "919d6a05a0fd6588c45eb69990cfa4a8323ec2199589a58fb8d57b0cad08496b"
     else
-      url "https://github.com/joshka/betamax/releases/download/betamax-v0.4.2/betamax-0.4.2-x86_64-apple-darwin.tgz"
-      sha256 "bb51b823ff5ac6428ca6e9bd91fb384b160e6b896d8eaae499576f0389a9df61"
+      url "https://github.com/joshka/betamax/releases/download/betamax-v0.4.3/betamax-0.4.3-x86_64-apple-darwin.tgz"
+      sha256 "af1d6cc5565654442861c747772cc191bc6f8d9dbaeaffb3c94a9dc5ff811e5e"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/joshka/betamax/releases/download/betamax-v0.4.2/betamax-0.4.2-aarch64-unknown-linux-gnu.tgz"
-      sha256 "971641945fe59781c65b24bc629169eda1af031ce0942020a13f3273ce37c703"
+      url "https://github.com/joshka/betamax/releases/download/betamax-v0.4.3/betamax-0.4.3-aarch64-unknown-linux-gnu.tgz"
+      sha256 "0c74155b02e5a326642c80db4fbf761a1055d0451918df5ae6ae87a546af3996"
     else
-      url "https://github.com/joshka/betamax/releases/download/betamax-v0.4.2/betamax-0.4.2-x86_64-unknown-linux-gnu.tgz"
-      sha256 "13b0bc00adbad8aa1fe592e5acfa7bb76c40cb75f6e12a646726211b51ecb303"
+      url "https://github.com/joshka/betamax/releases/download/betamax-v0.4.3/betamax-0.4.3-x86_64-unknown-linux-gnu.tgz"
+      sha256 "7055c1c61a1710d9c09d0aaa1214f539e146f271a64ab312e561b8ef4f80f1ae"
     end
   end
 
