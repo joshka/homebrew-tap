@@ -31,6 +31,8 @@ class Betamax < Formula
 
   def install
     bin.install "betamax"
+    generate_completions_from_executable(bin/"betamax", "completion")
+    system bin/"betamax", "man", "--output-dir", man1
   end
 
   def caveats
@@ -46,6 +48,8 @@ class Betamax < Formula
 
   test do
     assert_match "betamax #{version}", shell_output("#{bin}/betamax --version")
-    assert_match "Rust-first VHS-style terminal capture CLI", shell_output("#{bin}/betamax --help")
+    assert_match "Usage: betamax", shell_output("#{bin}/betamax --help")
+    assert_path_exists man1/"betamax-run.1"
+    assert_match "validate", (zsh_completion/"_betamax").read
   end
 end

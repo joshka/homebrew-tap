@@ -28,7 +28,7 @@ brew "<formula>"
 
 - [`betamax`](https://www.joshka.net/betamax/) - Rust-first terminal capture CLI
   for generating screenshots, GIFs, videos, and terminal test artifacts from tape
-  files.
+  files. Installs shell completions and man pages.
 - [`jk`](https://github.com/joshka/jk) - Log-first terminal UI for Jujutsu.
 
 ## Maintainer automation
