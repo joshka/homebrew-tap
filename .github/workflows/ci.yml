@@ -53,7 +53,8 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - macos-15-intel
+          # No Intel runner: Homebrew no longer builds bottles for macOS on Intel, so `brew style`
+          # compiles ShellCheck and its dependencies from source, and that install fails.
           - macos-26
           - ubuntu-latest
     steps:
