@@ -63,8 +63,11 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Add Homebrew to PATH on Linux
+        if: runner.os == 'Linux'
+        run: echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
+
       - name: Register local tap
-        if: runner.os == 'macOS'
         run: |
           brew untap joshka/tap || true
           HOMEBREW_NO_AUTO_UPDATE=1 brew tap --custom-remote joshka/tap "$GITHUB_WORKSPACE"
@@ -91,6 +94,13 @@ jobs:
         run: |
           brew livecheck joshka/tap/betamax
           brew livecheck joshka/tap/jk
+
+      # Downloads the release archive, checks its checksum, and runs the formula's `test` block, so a
+      # missing or broken archive fails here rather than for users.
+      - name: Install and test Betamax
+        run: |
+          brew install --formula joshka/tap/betamax
+          brew test joshka/tap/betamax
 
       - name: Validate updater on Linux
         if: runner.os == 'Linux'
