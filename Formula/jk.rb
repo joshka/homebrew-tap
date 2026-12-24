@@ -1,8 +1,8 @@
 class Jk < Formula
   desc "Jj-native terminal UI for Jujutsu"
   homepage "https://github.com/joshka/jk"
-  url "https://static.crates.io/crates/jk/jk-0.2.7.crate"
-  sha256 "2a1ab83b0158dd7e87146af09990b69369e5ba0d9053548cfd51aa5079db0491"
+  url "https://static.crates.io/crates/jk/jk-0.3.0.crate"
+  sha256 "a1a61e8817a03d2c6d81f974481d3bc5dc95f81df0d12521e1827e8bcee1f8b1"
   license any_of: ["MIT", "Apache-2.0"]
 
   livecheck do
