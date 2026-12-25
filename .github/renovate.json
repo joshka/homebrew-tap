@@ -1,0 +1,9 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "bump-package.yml updates the formulas. Issues are off, so there is no dashboard to approve majors on",
+  "extends": ["github>joshka/renovate-config"],
+  "enabledManagers": ["github-actions"],
+  "major": {
+    "dependencyDashboardApproval": false
+  }
+}
