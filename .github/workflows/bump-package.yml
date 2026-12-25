@@ -1,15 +1,16 @@
-name: Bump package formula
+name: Bump package
 
 on:
   workflow_dispatch:
     inputs:
       package:
-        description: Formula to update
+        description: Formula or cask to update
         required: true
         type: choice
         options:
           - betamax
           - jk
+          - qwertty-term
       version:
         description: Upstream version without a leading v
         required: true
@@ -33,7 +34,7 @@ concurrency:
 
 jobs:
   bump:
-    name: Open formula update PR
+    name: Open update PR
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -56,7 +57,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Update formula
+      - name: Update package
         run: |
           args=(--package "$PACKAGE" --version "$VERSION")
           if [ -n "$TAG" ]; then
@@ -72,12 +73,12 @@ jobs:
           AUTO_MERGE: ${{ inputs.automerge }}
         run: |
           if git diff --quiet; then
-            echo "Formula is already up to date."
+            echo "Package is already up to date."
             exit 0
           fi
 
           branch="automation/bump-${PACKAGE}-${VERSION}"
-          title="Update ${PACKAGE} formula to ${VERSION}"
+          title="Update ${PACKAGE} to ${VERSION}"
           body_file="$(mktemp)"
           cat > "$body_file" <<EOF
           Update \`${PACKAGE}\` to \`${VERSION}\`.
@@ -89,7 +90,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git checkout -B "$branch"
-          git add "Formula/${PACKAGE}.rb"
+          git add Formula Casks
           git commit -m "$title"
           git push --force-with-lease origin "$branch"
 
