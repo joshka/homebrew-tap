@@ -31,10 +31,17 @@ brew "<formula>"
   files. Installs shell completions and man pages.
 - [`jk`](https://github.com/joshka/jk) - Log-first terminal UI for Jujutsu.
 
+## Casks
+
+- [`qwertty-term`](https://github.com/joshka/qwertty-term) - Terminal emulator for Macs with Apple
+  silicon. Install it with `brew install --cask joshka/tap/qwertty-term`. It isn't notarized, so
+  macOS blocks it the first time: open it, close the warning, then click Open Anyway in System
+  Settings > Privacy & Security.
+
 ## Maintainer automation
 
-The `Bump package formula` workflow opens or updates a checked PR for supported
-formula updates.
+The `Bump package` workflow opens or updates a checked PR for supported formula
+and cask updates.
 
 Trigger a Betamax formula update from a release workflow:
 
@@ -53,6 +60,16 @@ gh workflow run bump-package.yml \
   --repo joshka/homebrew-tap \
   --field package=jk \
   --field version=0.2.3
+```
+
+The `qwertty-term` cask works the same, once the app is uploaded to its GitHub
+release:
+
+```sh
+gh workflow run bump-package.yml \
+  --repo joshka/homebrew-tap \
+  --field package=qwertty-term \
+  --field version=0.5.1
 ```
 
 The workflow requires `HOMEBREW_TAP_TOKEN` so the generated PR branch can run the

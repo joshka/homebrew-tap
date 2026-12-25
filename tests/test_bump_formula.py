@@ -1,4 +1,5 @@
 import contextlib
+import hashlib
 import io
 import importlib.util
 import sys
@@ -49,6 +50,9 @@ class BumpFormulaTest(unittest.TestCase):
         self.formula_dir = Path(self.tempdir.name) / "Formula"
         self.formula_dir.mkdir()
         self.module.FORMULA_DIR = self.formula_dir
+        self.cask_dir = Path(self.tempdir.name) / "Casks"
+        self.cask_dir.mkdir()
+        self.module.CASK_DIR = self.cask_dir
 
     def test_updates_jk_crate_url_and_checksum(self):
         formula = self.formula_dir / "jk.rb"
@@ -110,6 +114,23 @@ class BumpFormulaTest(unittest.TestCase):
         self.assertEqual(text.count("betamax-v0.1.13"), 4)
         self.assertEqual(text.count("betamax-0.1.13-"), 4)
         self.assertNotIn("betamax-v0.1.12", text)
+
+    def test_updates_qwertty_term_version_and_checksum(self):
+        cask = self.cask_dir / "qwertty-term.rb"
+        cask.write_text(f'cask "qwertty-term" do\n  version "0.5.0"\n  sha256 "{"0" * 64}"\nend\n')
+
+        with mock.patch.object(
+            self.module.urllib.request, "urlopen", return_value=FakeResponse(b"app")
+        ) as urlopen:
+            self.assertTrue(self.module.update_qwertty_term("0.5.1"))
+
+        urlopen.assert_called_once_with(
+            "https://github.com/joshka/qwertty-term/releases/download/"
+            "qwertty-term-v0.5.1/qwertty-term-0.5.1-aarch64-apple-darwin.zip"
+        )
+        text = cask.read_text()
+        self.assertIn('version "0.5.1"', text)
+        self.assertIn(f'sha256 "{hashlib.sha256(b"app").hexdigest()}"', text)
 
     def test_rejects_tag_for_jk(self):
         with contextlib.redirect_stderr(io.StringIO()):

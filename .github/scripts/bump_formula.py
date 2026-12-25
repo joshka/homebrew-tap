@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Update Homebrew formula URLs and checksums for supported packages."""
+"""Update Homebrew formula and cask versions, URLs and checksums for supported packages."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 FORMULA_DIR = ROOT / "Formula"
+CASK_DIR = ROOT / "Casks"
 
 
 @dataclasses.dataclass(frozen=True)
@@ -120,9 +121,29 @@ def update_jk(version: str) -> bool:
     return changed
 
 
+def update_qwertty_term(version: str) -> bool:
+    cask = CASK_DIR / "qwertty-term.rb"
+    text = cask.read_text()
+    sha256 = download_sha256(
+        "https://github.com/joshka/qwertty-term/releases/download/"
+        f"qwertty-term-v{version}/qwertty-term-{version}-aarch64-apple-darwin.zip"
+    )
+    text = replace_once(text, r'version "[^"]+"', f'version "{version}"', "qwertty-term version")
+    text = replace_once(
+        text,
+        r'sha256 "[0-9a-f]{64}"',
+        f'sha256 "{sha256}"',
+        "qwertty-term checksum",
+    )
+
+    changed = text != cask.read_text()
+    cask.write_text(text)
+    return changed
+
+
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--package", choices=("betamax", "jk"), required=True)
+    parser.add_argument("--package", choices=("betamax", "jk", "qwertty-term"), required=True)
     parser.add_argument("--version", required=True)
     parser.add_argument("--tag", help="Release tag for Betamax. Defaults to betamax-v<version>.")
     return parser.parse_args(argv)
@@ -136,15 +157,18 @@ def main(argv: list[str]) -> int:
         else:
             if args.tag:
                 raise ValueError("--tag is only supported for betamax")
-            changed = update_jk(args.version)
+            if args.package == "jk":
+                changed = update_jk(args.version)
+            else:
+                changed = update_qwertty_term(args.version)
     except Exception as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
 
     if changed:
-        print(f"updated {args.package} formula to {args.version}")
+        print(f"updated {args.package} to {args.version}")
     else:
-        print(f"{args.package} formula is already at {args.version}")
+        print(f"{args.package} is already at {args.version}")
     return 0
 
 

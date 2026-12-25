@@ -43,6 +43,7 @@ jobs:
         run: |
           ruby -c Formula/betamax.rb
           ruby -c Formula/jk.rb
+          ruby -c Casks/qwertty-term.rb
 
   formula-validation:
     name: Homebrew validation (${{ matrix.os }})
@@ -83,17 +84,19 @@ jobs:
           brew readall joshka/tap --no-simulate
           brew style joshka/tap
 
-      - name: Audit formula
+      - name: Audit formulae and casks
         if: runner.os == 'macOS'
         run: |
           brew audit --strict --online joshka/tap/betamax
           brew audit --strict --online joshka/tap/jk
+          brew audit --cask --strict --online joshka/tap/qwertty-term
 
       - name: Check live version
         if: runner.os == 'macOS'
         run: |
           brew livecheck joshka/tap/betamax
           brew livecheck joshka/tap/jk
+          brew livecheck --cask joshka/tap/qwertty-term
 
       # Downloads the release archive, checks its checksum, and runs the formula's `test` block, so a
       # missing or broken archive fails here rather than for users.
@@ -108,3 +111,4 @@ jobs:
           python3 -m unittest discover -s tests
           ruby -c Formula/betamax.rb
           ruby -c Formula/jk.rb
+          ruby -c Casks/qwertty-term.rb
