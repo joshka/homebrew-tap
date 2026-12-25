@@ -56,6 +56,10 @@ jobs:
         os:
           # No Intel runner: Homebrew no longer builds bottles for macOS on Intel, so `brew style`
           # compiles ShellCheck and its dependencies from source, and that install fails.
+          #
+          # Not a required check on `main`: GitHub is short of macOS runners (since December 2026), so
+          # this job can wait for hours or never start. If it runs and fails, fix that before merging.
+          # To require it again, add "Homebrew validation (macos-26)" to the branch protection.
           - macos-26
           - ubuntu-latest
     steps:
