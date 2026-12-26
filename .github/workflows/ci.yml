@@ -43,6 +43,7 @@ jobs:
         run: |
           ruby -c Formula/betamax.rb
           ruby -c Formula/jk.rb
+          ruby -c Formula/wirewolf.rb
           ruby -c Casks/qwertty-term.rb
 
   formula-validation:
@@ -93,6 +94,7 @@ jobs:
         run: |
           brew audit --strict --online joshka/tap/betamax
           brew audit --strict --online joshka/tap/jk
+          brew audit --strict --online joshka/tap/wirewolf
           brew audit --cask --strict --online joshka/tap/qwertty-term
 
       - name: Check live version
@@ -100,14 +102,20 @@ jobs:
         run: |
           brew livecheck joshka/tap/betamax
           brew livecheck joshka/tap/jk
+          brew livecheck joshka/tap/wirewolf
           brew livecheck --cask joshka/tap/qwertty-term
 
-      # Downloads the release archive, checks its checksum, and runs the formula's `test` block, so a
-      # missing or broken archive fails here rather than for users.
+      # These download the release archive, check its checksum, and run the formula's `test` block, so
+      # a missing or broken archive fails here rather than for users.
       - name: Install and test Betamax
         run: |
           brew install --formula joshka/tap/betamax
           brew test joshka/tap/betamax
+
+      - name: Install and test wirewolf
+        run: |
+          brew install --formula joshka/tap/wirewolf
+          brew test joshka/tap/wirewolf
 
       - name: Validate updater on Linux
         if: runner.os == 'Linux'
@@ -115,4 +123,5 @@ jobs:
           python3 -m unittest discover -s tests
           ruby -c Formula/betamax.rb
           ruby -c Formula/jk.rb
+          ruby -c Formula/wirewolf.rb
           ruby -c Casks/qwertty-term.rb

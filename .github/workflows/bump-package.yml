@@ -11,6 +11,7 @@ on:
           - betamax
           - jk
           - qwertty-term
+          - wirewolf
       version:
         description: Upstream version without a leading v
         required: true

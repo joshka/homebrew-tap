@@ -30,6 +30,9 @@ brew "<formula>"
   for generating screenshots, GIFs, videos, and terminal test artifacts from tape
   files. Installs shell completions and man pages.
 - [`jk`](https://github.com/joshka/jk) - Log-first terminal UI for Jujutsu.
+- [`wirewolf`](https://github.com/joshka/wirewolf) - Network diagnostics you can point a browser at:
+  whether the network is broken, where, and since when. `brew services start wirewolf` keeps it
+  running in the background.
 
 ## Casks
 
@@ -70,6 +73,16 @@ gh workflow run bump-package.yml \
   --repo joshka/homebrew-tap \
   --field package=qwertty-term \
   --field version=0.5.1
+```
+
+Trigger a wirewolf formula update once all four archives are on its GitHub
+release:
+
+```sh
+gh workflow run bump-package.yml \
+  --repo joshka/homebrew-tap \
+  --field package=wirewolf \
+  --field version=0.3.1
 ```
 
 The workflow requires `HOMEBREW_TAP_TOKEN` so the generated PR branch can run the

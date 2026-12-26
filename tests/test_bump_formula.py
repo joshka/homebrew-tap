@@ -132,6 +132,50 @@ class BumpFormulaTest(unittest.TestCase):
         self.assertIn('version "0.5.1"', text)
         self.assertIn(f'sha256 "{hashlib.sha256(b"app").hexdigest()}"', text)
 
+    def test_updates_all_wirewolf_release_assets(self):
+        formula = self.formula_dir / "wirewolf.rb"
+        base = "https://github.com/joshka/wirewolf/releases/download"
+        lines = ["class Wirewolf < Formula"]
+        for target in self.module.RELEASE_TARGETS:
+            lines += [
+                f'  url "{base}/v0.3.0/wirewolf-v0.3.0-{target}.tar.gz"',
+                f'  sha256 "{"0" * 64}"',
+            ]
+        formula.write_text("\n".join([*lines, "end", ""]))
+
+        def fake_urlopen(url):
+            return FakeResponse(url.encode())
+
+        with mock.patch.object(self.module.urllib.request, "urlopen", side_effect=fake_urlopen):
+            self.assertTrue(self.module.update_wirewolf("0.3.1"))
+
+        text = formula.read_text()
+        self.assertNotIn("0.3.0", text)
+        for target in self.module.RELEASE_TARGETS:
+            url = f"{base}/v0.3.1/wirewolf-v0.3.1-{target}.tar.gz"
+            sha256 = hashlib.sha256(url.encode()).hexdigest()
+            self.assertIn(f'  url "{url}"\n  sha256 "{sha256}"\n', text)
+
+    def test_leaves_wirewolf_unchanged_when_an_asset_is_missing(self):
+        formula = self.formula_dir / "wirewolf.rb"
+        original = (self.module.ROOT / "Formula" / "wirewolf.rb").read_text()
+        formula.write_text(original)
+
+        def fake_urlopen(url):
+            if "x86_64-apple-darwin" in url:
+                raise OSError("404")
+            return FakeResponse(url.encode())
+
+        with (
+            mock.patch.object(self.module.urllib.request, "urlopen", side_effect=fake_urlopen),
+            contextlib.redirect_stderr(io.StringIO()),
+        ):
+            self.assertEqual(
+                self.module.main(["--package", "wirewolf", "--version", "99.0.0"]), 1
+            )
+
+        self.assertEqual(formula.read_text(), original)
+
     def test_rejects_tag_for_jk(self):
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(
