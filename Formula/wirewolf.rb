@@ -11,10 +11,10 @@ class Wirewolf < Formula
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/joshka/wirewolf/releases/download/v0.3.0/wirewolf-v0.3.0-aarch64-apple-darwin.tar.gz"
-      sha256 ""
+      sha256 "ab904a2d27ee4e28e93949940b0ec2dd34a17f3da0fea2612a5df877d97c2137"
     else
       url "https://github.com/joshka/wirewolf/releases/download/v0.3.0/wirewolf-v0.3.0-x86_64-apple-darwin.tar.gz"
-      sha256 ""
+      sha256 "a7675a6c31cec95cd86f3d9aa16ee07db0043d2dad896d4f4c51dd8f6163aace"
     end
   end
 
