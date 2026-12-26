@@ -1,0 +1,32 @@
+name: Check wirewolf
+
+# Looks for new wirewolf releases from here, so the wirewolf repository needs no token for this one.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: check-wirewolf
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Start updates for new releases
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write # start the Bump package workflow
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Check out tap
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Check the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/check_wirewolf.sh
