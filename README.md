@@ -79,24 +79,12 @@ gh workflow run bump-package.yml \
   --field version=0.5.1
 ```
 
-Trigger a wirewolf formula update once all four archives are on its GitHub
-release:
+The `wirewolf` formula and `wirewolf-app` cask update themselves: the `Check wirewolf` workflow looks
+for a new release every hour, and starts `Bump package` once the files are uploaded (four archives for
+the formula, the `.dmg` for the cask). To check right away:
 
 ```sh
-gh workflow run bump-package.yml \
-  --repo joshka/homebrew-tap \
-  --field package=wirewolf \
-  --field version=0.3.1
-```
-
-The `wirewolf-app` cask is updated separately, once `Wirewolf_<version>_universal.dmg`
-is on the release:
-
-```sh
-gh workflow run bump-package.yml \
-  --repo joshka/homebrew-tap \
-  --field package=wirewolf-app \
-  --field version=0.3.2
+gh workflow run check-wirewolf.yml --repo joshka/homebrew-tap
 ```
 
 The workflow requires `HOMEBREW_TAP_TOKEN` so the generated PR branch can run the
