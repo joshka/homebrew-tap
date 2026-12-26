@@ -12,6 +12,7 @@ on:
           - jk
           - qwertty-term
           - wirewolf
+          - wirewolf-app
       version:
         description: Upstream version without a leading v
         required: true
