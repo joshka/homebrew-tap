@@ -24,7 +24,8 @@ class Asset:
     sha256: str
 
 
-BETAMAX_TARGETS = (
+# Betamax and wirewolf release archives for the same targets.
+RELEASE_TARGETS = (
     "aarch64-apple-darwin",
     "x86_64-apple-darwin",
     "aarch64-unknown-linux-gnu",
@@ -75,7 +76,7 @@ def update_betamax(version: str, tag: str | None) -> bool:
                 f"{tag}/betamax-{version}-{target}.tgz"
             ),
         )
-        for target in BETAMAX_TARGETS
+        for target in RELEASE_TARGETS
     ]
 
     for asset in assets:
@@ -141,9 +142,29 @@ def update_qwertty_term(version: str) -> bool:
     return changed
 
 
+def update_wirewolf(version: str) -> bool:
+    formula = FORMULA_DIR / "wirewolf.rb"
+    text = formula.read_text()
+    releases = "https://github.com/joshka/wirewolf/releases/download"
+
+    for target in RELEASE_TARGETS:
+        url = f"{releases}/v{version}/wirewolf-v{version}-{target}.tar.gz"
+        text = replace_once(
+            text,
+            rf'url "{re.escape(releases)}/[^"]+-{target}\.tar\.gz"\n'
+            r'(?P<indent>\s*)sha256 "[0-9a-f]*"',
+            f'url "{url}"\n\\g<indent>sha256 "{download_sha256(url)}"',
+            f"wirewolf {target} asset",
+        )
+
+    changed = text != formula.read_text()
+    formula.write_text(text)
+    return changed
+
+
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--package", choices=("betamax", "jk", "qwertty-term"), required=True)
+    parser.add_argument("--package", choices=("betamax", "jk", "qwertty-term", "wirewolf"), required=True)
     parser.add_argument("--version", required=True)
     parser.add_argument("--tag", help="Release tag for Betamax. Defaults to betamax-v<version>.")
     return parser.parse_args(argv)
@@ -159,8 +180,10 @@ def main(argv: list[str]) -> int:
                 raise ValueError("--tag is only supported for betamax")
             if args.package == "jk":
                 changed = update_jk(args.version)
-            else:
+            elif args.package == "qwertty-term":
                 changed = update_qwertty_term(args.version)
+            else:
+                changed = update_wirewolf(args.version)
     except Exception as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
