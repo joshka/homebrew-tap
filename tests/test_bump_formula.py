@@ -132,6 +132,24 @@ class BumpFormulaTest(unittest.TestCase):
         self.assertIn('version "0.5.1"', text)
         self.assertIn(f'sha256 "{hashlib.sha256(b"app").hexdigest()}"', text)
 
+    def test_updates_wirewolf_app_version_and_checksum(self):
+        cask = self.cask_dir / "wirewolf-app.rb"
+        cask.write_text(f'cask "wirewolf-app" do\n  version "0.3.1"\n  sha256 "{"0" * 64}"\nend\n')
+
+        with mock.patch.object(
+            self.module.urllib.request, "urlopen", return_value=FakeResponse(b"app")
+        ) as urlopen:
+            self.assertEqual(
+                self.module.main(["--package", "wirewolf-app", "--version", "0.3.2"]), 0
+            )
+
+        urlopen.assert_called_once_with(
+            "https://github.com/joshka/wirewolf/releases/download/v0.3.2/Wirewolf_0.3.2_universal.dmg"
+        )
+        text = cask.read_text()
+        self.assertIn('version "0.3.2"', text)
+        self.assertIn(f'sha256 "{hashlib.sha256(b"app").hexdigest()}"', text)
+
     def test_updates_all_wirewolf_release_assets(self):
         formula = self.formula_dir / "wirewolf.rb"
         base = "https://github.com/joshka/wirewolf/releases/download"

@@ -122,24 +122,39 @@ def update_jk(version: str) -> bool:
     return changed
 
 
-def update_qwertty_term(version: str) -> bool:
-    cask = CASK_DIR / "qwertty-term.rb"
+def update_cask(package: str, version: str, url: str) -> bool:
+    cask = CASK_DIR / f"{package}.rb"
     text = cask.read_text()
-    sha256 = download_sha256(
-        "https://github.com/joshka/qwertty-term/releases/download/"
-        f"qwertty-term-v{version}/qwertty-term-{version}-aarch64-apple-darwin.zip"
-    )
-    text = replace_once(text, r'version "[^"]+"', f'version "{version}"', "qwertty-term version")
+    sha256 = download_sha256(url)
+    text = replace_once(text, r'version "[^"]+"', f'version "{version}"', f"{package} version")
     text = replace_once(
         text,
         r'sha256 "[0-9a-f]{64}"',
         f'sha256 "{sha256}"',
-        "qwertty-term checksum",
+        f"{package} checksum",
     )
 
     changed = text != cask.read_text()
     cask.write_text(text)
     return changed
+
+
+def update_qwertty_term(version: str) -> bool:
+    return update_cask(
+        "qwertty-term",
+        version,
+        "https://github.com/joshka/qwertty-term/releases/download/"
+        f"qwertty-term-v{version}/qwertty-term-{version}-aarch64-apple-darwin.zip",
+    )
+
+
+def update_wirewolf_app(version: str) -> bool:
+    return update_cask(
+        "wirewolf-app",
+        version,
+        "https://github.com/joshka/wirewolf/releases/download/"
+        f"v{version}/Wirewolf_{version}_universal.dmg",
+    )
 
 
 def update_wirewolf(version: str) -> bool:
@@ -164,7 +179,11 @@ def update_wirewolf(version: str) -> bool:
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--package", choices=("betamax", "jk", "qwertty-term", "wirewolf"), required=True)
+    parser.add_argument(
+        "--package",
+        choices=("betamax", "jk", "qwertty-term", "wirewolf", "wirewolf-app"),
+        required=True,
+    )
     parser.add_argument("--version", required=True)
     parser.add_argument("--tag", help="Release tag for Betamax. Defaults to betamax-v<version>.")
     return parser.parse_args(argv)
@@ -182,8 +201,10 @@ def main(argv: list[str]) -> int:
                 changed = update_jk(args.version)
             elif args.package == "qwertty-term":
                 changed = update_qwertty_term(args.version)
-            else:
+            elif args.package == "wirewolf":
                 changed = update_wirewolf(args.version)
+            else:
+                changed = update_wirewolf_app(args.version)
     except Exception as error:
         print(f"error: {error}", file=sys.stderr)
         return 1

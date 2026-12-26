@@ -45,6 +45,7 @@ jobs:
           ruby -c Formula/jk.rb
           ruby -c Formula/wirewolf.rb
           ruby -c Casks/qwertty-term.rb
+          ruby -c Casks/wirewolf-app.rb
 
   formula-validation:
     name: Homebrew validation (${{ matrix.os }})
@@ -96,6 +97,7 @@ jobs:
           brew audit --strict --online joshka/tap/jk
           brew audit --strict --online joshka/tap/wirewolf
           brew audit --cask --strict --online joshka/tap/qwertty-term
+          brew audit --cask --strict --online joshka/tap/wirewolf-app
 
       - name: Check live version
         if: runner.os == 'macOS'
@@ -104,6 +106,7 @@ jobs:
           brew livecheck joshka/tap/jk
           brew livecheck joshka/tap/wirewolf
           brew livecheck --cask joshka/tap/qwertty-term
+          brew livecheck --cask joshka/tap/wirewolf-app
 
       # These download the release archive, check its checksum, and run the formula's `test` block, so
       # a missing or broken archive fails here rather than for users.
@@ -125,3 +128,4 @@ jobs:
           ruby -c Formula/jk.rb
           ruby -c Formula/wirewolf.rb
           ruby -c Casks/qwertty-term.rb
+          ruby -c Casks/wirewolf-app.rb

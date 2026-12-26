@@ -40,6 +40,10 @@ brew "<formula>"
   silicon. Install it with `brew install --cask joshka/tap/qwertty-term`. It isn't notarized, so
   macOS blocks it the first time: open it, close the warning, then click Open Anyway in System
   Settings > Privacy & Security.
+- [`wirewolf-app`](https://github.com/joshka/wirewolf/blob/main/docs/app.md) - wirewolf as a Mac app,
+  for Apple silicon and Intel. Install it with `brew install --cask joshka/tap/wirewolf-app`. It
+  isn't notarized either, so allow it the same way. It doesn't need the `wirewolf` formula, which is
+  the command-line program and server.
 
 ## Maintainer automation
 
@@ -83,6 +87,16 @@ gh workflow run bump-package.yml \
   --repo joshka/homebrew-tap \
   --field package=wirewolf \
   --field version=0.3.1
+```
+
+The `wirewolf-app` cask is updated separately, once `Wirewolf_<version>_universal.dmg`
+is on the release:
+
+```sh
+gh workflow run bump-package.yml \
+  --repo joshka/homebrew-tap \
+  --field package=wirewolf-app \
+  --field version=0.3.2
 ```
 
 The workflow requires `HOMEBREW_TAP_TOKEN` so the generated PR branch can run the
