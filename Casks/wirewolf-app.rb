@@ -1,6 +1,6 @@
 cask "wirewolf-app" do
-  version "0.3.1"
-  sha256 "128da6c9359f316387f6845f30b17ccfad62680dcffb3a4cd30980f7f65a3b2d"
+  version "0.4.0"
+  sha256 "189d2d9024d9308f251cb8dac599b113ff8ae9782067dd5e1eed021a031107db"
 
   url "https://github.com/joshka/wirewolf/releases/download/v#{version}/Wirewolf_#{version}_universal.dmg"
   name "Wirewolf"
