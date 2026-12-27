@@ -10,21 +10,21 @@ class Wirewolf < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/joshka/wirewolf/releases/download/v0.4.1/wirewolf-v0.4.1-aarch64-apple-darwin.tar.gz"
-      sha256 "d9d976bf5b1de4629881f9d6c3c9a642b76a0ec92674013762185df2b37d6312"
+      url "https://github.com/joshka/wirewolf/releases/download/v0.5.0/wirewolf-v0.5.0-aarch64-apple-darwin.tar.gz"
+      sha256 "de006f50640b8a980c415ef36e3572b2eac13ee4e1892d9d80ccfbb0670e1f32"
     else
-      url "https://github.com/joshka/wirewolf/releases/download/v0.4.1/wirewolf-v0.4.1-x86_64-apple-darwin.tar.gz"
-      sha256 "d67de8f31a302502bcc944f76cbf5d8c27864fc86413848036cf73e042e8a5c8"
+      url "https://github.com/joshka/wirewolf/releases/download/v0.5.0/wirewolf-v0.5.0-x86_64-apple-darwin.tar.gz"
+      sha256 "b8fd76ac718644fd4cbf623563a450f9d45478caeca6bc3ef9e4f04ffc5fbdf1"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/joshka/wirewolf/releases/download/v0.4.1/wirewolf-v0.4.1-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "41afd9aed18515a4bfda15716ade023cd9f6684879c332351ca95b13636e9589"
+      url "https://github.com/joshka/wirewolf/releases/download/v0.5.0/wirewolf-v0.5.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "51749403e39e1f23cca982acf7aca749bbadc9c1450636d3fe5604bfa4b6d126"
     else
-      url "https://github.com/joshka/wirewolf/releases/download/v0.4.1/wirewolf-v0.4.1-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "936348ffe92bfec99a3425f6e54a43918496ae39dcb09b72e23f9cbde11df2c1"
+      url "https://github.com/joshka/wirewolf/releases/download/v0.5.0/wirewolf-v0.5.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "182c83756716b4071a358ffa541d389c3f25e00d34df874bf83c5bd6777afd58"
     end
   end
 
