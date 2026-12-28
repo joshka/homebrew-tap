@@ -1,6 +1,6 @@
 cask "qwertty-term" do
-  version "0.5.0"
-  sha256 "e44924a4a08387c02264573ebb39b8ee7725d4b302150503370bf0d0be5d58f1"
+  version "0.5.1"
+  sha256 "e0a3036c44de45bab8ed206a77d839465c8097f95ee98e1869382d4523ff2747"
 
   url "https://github.com/joshka/qwertty-term/releases/download/qwertty-term-v#{version}/qwertty-term-#{version}-aarch64-apple-darwin.zip"
   name "qwertty-term"
